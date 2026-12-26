@@ -1,0 +1,5 @@
+/build
+*.bpf.o
+*.o
+SHA256SUMS
+.DS_Store

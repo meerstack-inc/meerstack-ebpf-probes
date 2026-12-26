@@ -1,0 +1,19 @@
+name: release-probes
+
+on:
+  push:
+    tags: ['probes-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check license and headers
+        run: |
+          test -f LICENSE
+          grep -rn "SPDX-License-Identifier: GPL-2.0" probes/
